@@ -6,6 +6,7 @@ import {LinearGradient} from "expo-linear-gradient";
 import { Ionicons } from '@expo/vector-icons';
 import ProgressStats from "@/components/ProgressStats";
 import Preferences from "@/components/Preferences";
+import DangerZone from "@/components/DangerZone";
 
 const SettingsScreen = () => {
     const { colors } = useTheme();
@@ -38,6 +39,7 @@ const SettingsScreen = () => {
                 >
                     <ProgressStats />
                     <Preferences />
+                    <DangerZone />
                 </ScrollView>
             </SafeAreaView>
         </LinearGradient>
