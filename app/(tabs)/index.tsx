@@ -1,30 +1,29 @@
-import {Text, TouchableOpacity, View} from "react-native";
-import useTheme from "@/hooks/useTheme";
-import {useMutation, useQuery} from "convex/react";
-import {api} from "@/convex/_generated/api";
+import {StatusBar, Text, TouchableOpacity, View} from "react-native";
+import useTheme, {ColorScheme} from "@/hooks/useTheme";
+import {createHomeStyles} from "@/assets/styles/home.styles";
+import {SafeAreaView} from "react-native-safe-area-context";
+import {LinearGradient} from "expo-linear-gradient";
 
 export default function Index() {
-    const { toggleDarkMode } = useTheme();
+    const { toggleDarkMode, colors } = useTheme();
 
-    const addTodo = useMutation(api.todos.addTodo);
+    const homeStyles = createHomeStyles(colors);
 
     return (
-    <View
-      style={{
-        flex: 1,
-        justifyContent: "center",
-        alignItems: "center",
-      }}
-    >
-      <Text>Edit app/index.tsx to edit this screen.</Text>
-        <TouchableOpacity
-        onPress={toggleDarkMode}>
-            <Text>Toggle mode</Text>
-        </TouchableOpacity>
-        <TouchableOpacity
-            onPress={() => addTodo({text: "New Todo"})}>
-            <Text>Add Todo</Text>
-        </TouchableOpacity>
-    </View>
+        <LinearGradient
+            colors={colors.gradients.background}
+            style={homeStyles.container}
+        >
+            <StatusBar barStyle={colors.statusBarStyle} />
+            <SafeAreaView
+                style={homeStyles.safeArea}>
+                <TouchableOpacity
+                    onPress={toggleDarkMode}>
+                    <Text>Toggle mode</Text>
+                </TouchableOpacity>
+            </SafeAreaView>
+        </LinearGradient>
   );
 }
+
+
