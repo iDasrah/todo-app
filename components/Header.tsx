@@ -34,7 +34,7 @@ const Header = () => {
             <View style={homeStyles.progressContainer}>
                 <View style={homeStyles.progressBarContainer}>
                     <View style={homeStyles.progressBar}>
-                        <LinearGradient
+                        <LinearGradient 
                             colors={colors.gradients.success}
                             style={[homeStyles.progressFill, {width: `${progress}%`}]}
                         />
