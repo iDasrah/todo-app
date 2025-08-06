@@ -21,6 +21,8 @@ export default function Index() {
 
     const todos = useQuery(api.todos.getTodos);
     const toggleTodo = useMutation(api.todos.toggleTodo);
+    const deleteTodo = useMutation(api.todos.deleteTodo);
+
     const isLoading = todos === undefined;
 
     if (isLoading) return <LoadingSpinner />;
@@ -31,6 +33,26 @@ export default function Index() {
         } catch (error) {
             Alert.alert("Error", "Failed to toggle todo. Please try again.");
         }
+    }
+
+    const handleDeleteTodo = async (id: Id<"todos">) => {
+        Alert.alert("Delete Todo", "Are you sure you want to delete this todo?", [
+            {
+                text: "Cancel",
+                style: "cancel"
+            },
+            {
+                text: "Delete",
+                style: "destructive",
+                onPress: async () => {
+                    try {
+                        await deleteTodo({id});
+                    } catch (error) {
+                        Alert.alert("Error", "Failed to delete todo. Please try again.");
+                    }
+                }
+            }
+        ]);
     }
 
     const renderTodoItem = ({ item }: { item: Todo }) => {
@@ -87,7 +109,7 @@ export default function Index() {
                                 </LinearGradient>
                             </TouchableOpacity>
                             <TouchableOpacity
-                                onPress={() => {}}
+                                onPress={() => handleDeleteTodo(item._id)}
                                 activeOpacity={0.8}
                             >
                                 <LinearGradient
