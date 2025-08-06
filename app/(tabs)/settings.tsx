@@ -1,11 +1,47 @@
-import {View, Text} from 'react-native'
+import {View, Text, SafeAreaView, ScrollView} from 'react-native'
 import React from 'react'
+import useTheme from "@/hooks/useTheme";
+import { createSettingsStyles } from '@/assets/styles/settings.styles';
+import {LinearGradient} from "expo-linear-gradient";
+import { Ionicons } from '@expo/vector-icons';
+import ProgressStats from "@/components/ProgressStats";
 
 const SettingsScreen = () => {
+    const [isAutoSync, setIsAutoSync] = React.useState(true);
+    const [isNotificationsEnabled, setIsNotificationsEnabled] = React.useState(true);
+
+    const { colors, isDarkMode, toggleDarkMode } = useTheme();
+
+    const settingsStyles = createSettingsStyles(colors);
+
     return (
-        <View>
-            <Text>SettingsScreen</Text>
-        </View>
+        <LinearGradient
+            colors={colors.gradients.background}
+            style={settingsStyles.container}
+        >
+            <SafeAreaView style={settingsStyles.safeArea}>
+                <View style={settingsStyles.header}>
+                    <View style={settingsStyles.titleContainer}>
+                        <LinearGradient
+                            colors={colors.gradients.primary}
+                            style={settingsStyles.iconContainer}
+                        >
+                            <Ionicons name="settings" size={28} color="#fff"/>
+                        </LinearGradient>
+                        <Text style={settingsStyles.title}>
+                            Settings
+                        </Text>
+                    </View>
+                </View>
+                <ScrollView
+                    style={settingsStyles.scrollView}
+                    contentContainerStyle={settingsStyles.content}
+                    showsVerticalScrollIndicator={false}
+                >
+                    <ProgressStats />
+                </ScrollView>
+            </SafeAreaView>
+        </LinearGradient>
     )
 }
 export default SettingsScreen
