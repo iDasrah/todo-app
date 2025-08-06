@@ -5,12 +5,10 @@ import { createSettingsStyles } from '@/assets/styles/settings.styles';
 import {LinearGradient} from "expo-linear-gradient";
 import { Ionicons } from '@expo/vector-icons';
 import ProgressStats from "@/components/ProgressStats";
+import Preferences from "@/components/Preferences";
 
 const SettingsScreen = () => {
-    const [isAutoSync, setIsAutoSync] = React.useState(true);
-    const [isNotificationsEnabled, setIsNotificationsEnabled] = React.useState(true);
-
-    const { colors, isDarkMode, toggleDarkMode } = useTheme();
+    const { colors } = useTheme();
 
     const settingsStyles = createSettingsStyles(colors);
 
@@ -39,6 +37,7 @@ const SettingsScreen = () => {
                     showsVerticalScrollIndicator={false}
                 >
                     <ProgressStats />
+                    <Preferences />
                 </ScrollView>
             </SafeAreaView>
         </LinearGradient>
