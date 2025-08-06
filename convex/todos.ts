@@ -3,7 +3,7 @@ import {ConvexError, v} from "convex/values";
 
 export const getTodos = query({
     handler: async (ctx) => {
-        return ctx.db.query('todos').order('desc')
+        return ctx.db.query('todos').order('desc').collect();
     }
 })
 
